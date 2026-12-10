@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.env
+*.key
+
+# OpenAlex proxy: local secrets and build output
+.dev.vars
+**/.dev.vars
+.wrangler/

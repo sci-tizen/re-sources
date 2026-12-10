@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[re]sources · Who shaped this?</title>
+<meta name="description" content="[re]sources shows which academic fields, institutions and countries shaped a reference list, and who wrote with whom. Paste references and get branded figures, a co-author network and a statement for your paper. Open source; data from OpenAlex.">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<style>
+.tool{display:grid;gap:14px;border:0;padding:0;margin-top:clamp(22px,3vw,34px)}
+.set{border-top:1px solid var(--hair);padding-top:6px}
+.set summary,details summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
+.src{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:0}
+.src legend{padding:0;margin-bottom:8px;width:100%}
+.src label{position:relative;flex:1 1 240px;cursor:pointer}
+.src label + label span{margin-left:-2px}
+.src input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.src span{display:flex;align-items:center;min-height:48px;padding:8px 16px;border:2px solid var(--ink);font-weight:750;font-size:15px;background:#fff}
+.src input:checked + span{background:var(--ink);color:#fff}
+.src input:focus-visible + span{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:560px){.src label + label span{margin-left:0;margin-top:-2px}}
+#srcList,#srcPaper{display:grid;gap:8px}
+#paper{width:100%}
+.found{margin:2px 0 0;padding:12px 16px;background:var(--soft);border-left:5px solid var(--ink);font-size:14.5px}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#status{min-height:1.5em;font-weight:650}#status.err{color:var(--error)}
+.prog{height:5px;background:var(--hair);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+#out[hidden]{display:none}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 24px;margin-top:30px;padding-bottom:26px;border-bottom:1px solid var(--hair)}
+.kpi{padding:0}
+.kpi b{display:block;font-family:var(--display);font-stretch:118%;font-size:clamp(30px,3.8vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.kpi span{font-size:13.5px;color:var(--ink2);font-weight:600}
+@media(max-width:960px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pdfbox{display:grid;gap:12px;border:2px solid var(--ink);padding:16px 18px;margin:14px 0 6px}
+.use{font-size:14.5px;border-bottom:1px solid var(--hair)}
+.use p{margin:0 0 8px;max-width:80ch}
+.caveat{border-left:5px solid var(--accent);background:var(--soft);padding:14px 18px;margin-top:22px;font-size:14.5px}
+.fig{margin-top:34px;padding-top:18px;border-top:1px solid var(--hair)}
+.fig .label b{color:var(--ink);font-family:var(--display);font-stretch:112%;font-weight:800;margin-right:8px}
+.fig .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.fig .svgbox{overflow-x:auto}
+.fig .svgbox svg{display:block;width:100%;min-width:640px;height:auto}
+.exp{display:flex;flex-wrap:wrap;gap:6px}
+.net-ctl{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px}
+.stmt{background:var(--soft);padding:18px 20px;border-radius:var(--r);font-size:15.5px;line-height:1.65;white-space:pre-wrap}
+.cardbox svg{display:block;width:100%;max-width:760px;height:auto;border:1px solid var(--line);border-top:5px solid var(--ink)}
+ul.miss{margin:.3em 0;padding-left:1.2em;font-size:14px}ul.miss li{overflow-wrap:anywhere}
+#cpMsg{font-size:13.5px;color:var(--ink2)}
+html{scroll-padding-top:72px}
+#notcounted{padding:6px 0;border-bottom:1px solid var(--hair);font-size:14.5px}
+#notcounted p{margin:11px 0}
+.nc summary{font-weight:500;gap:10px;justify-content:space-between}
+.nc summary::after{content:"Show which";font-weight:650;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.nc[open] summary::after{content:"Hide"}
+.kpi span a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
+.jump{position:sticky;top:0;z-index:4;display:flex;gap:4px;overflow-x:auto;padding:6px 0;background:#fff;border-bottom:1px solid var(--hair)}
+.jump a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;color:var(--ink2)}
+.jump a:hover{color:var(--ink)}
+.jump a[aria-current]{background:var(--ink);color:#fff}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <div class="top">
+    <h1 class="mark"><a href="index.html"><span class="wm">[re]sources<b>.</b></span></a></h1>
+    <nav><a href="index.html" aria-current="page">Tool</a><a href="about.html">Idea &amp; science</a><a id="gh" hidden>GitHub</a></nav>
+  </div>
+  <p class="lede"><strong>Who shaped this?</strong> Paste a reference list, or name a published paper, and see which fields, institutions and countries your sources come from, and who wrote with whom. You get branded figures for the web and a statement for your paper.</p>
+  <a class="by" href="https://scitizen.eu">a project by scitizen</a>
+</div></header>
+
+<main class="wrap">
+
+<section class="card tool" aria-label="Input">
+  <p class="freenote" id="freeNote" hidden><b>One free analysis a day.</b> [re]sources runs on OpenAlex, which gives each account a small free daily budget. Your first analysis each day uses ours. For more, <a href="https://openalex.org/settings/api">create a free OpenAlex key</a> (takes a minute) and paste it under Settings; it stays in your browser and is sent only to OpenAlex.</p>
+  <fieldset class="src">
+    <legend class="label">What do you want to analyse?</legend>
+    <label><input type="radio" name="src" value="list" checked><span>A reference list I paste</span></label>
+    <label><input type="radio" name="src" value="paper"><span>The references of a published paper</span></label>
+  </fieldset>
+  <div id="srcList">
+    <label for="refs"><span class="label">Your references</span><br><span class="muted small">APA, BibTeX, RIS or plain DOIs. One reference per line, or separated by blank lines. References need a DOI, arXiv ID, PMID or PMCID.</span></label>
+    <textarea id="refs" spellcheck="false" placeholder="Henrich, J., Heine, S. J., &amp; Norenzayan, A. (2010). The weirdest people in the world? Behavioral and Brain Sciences, 33(2–3), 61–83. https://doi.org/10.1017/S0140525X0999152X"></textarea>
+  </div>
+  <div id="srcPaper" hidden>
+    <label for="paper"><span class="label">The paper</span><br><span class="muted small">Its DOI, arXiv ID, PMID or OpenAlex link, or its exact title. The tool does not analyse the paper itself: it reads the paper's reference list from OpenAlex and analyses the works it cites.</span></label>
+    <input type="text" id="paper" spellcheck="false" autocomplete="off" placeholder="https://doi.org/10.1017/S0140525X0999152X">
+    <p id="found" class="found" hidden></p>
+  </div>
+  <div class="row">
+    <label class="opt">Title of your work <input type="text" id="wtitle" placeholder="optional, shown on the figures"></label>
+    <label class="opt">Year <input type="text" id="cyear" inputmode="numeric" style="width:96px" aria-label="Year of your work"></label>
+    <label class="opt">It is a <select id="dtype"><option>article</option><option>preprint</option><option>blog post</option><option>thesis</option><option>chapter</option><option>report</option></select></label>
+  </div>
+  <div class="row">
+    <button class="primary" id="go">Analyse references</button>
+    <span class="btn file" id="uplBtn">Upload .txt / .bib / .ris<input type="file" id="upl" accept=".txt,.bib,.ris,.md,.csv,text/plain"></span>
+    <button id="ex">Load example</button>
+  </div>
+  <details class="set"><summary>Settings</summary>
+    <div class="row" style="margin:6px 0 10px">
+      <label class="opt">Weighting <select id="weight"><option value="ref">each reference counts equally</option><option value="auth">each author counts equally</option></select></label>
+      <label class="opt">Author profiles <select id="prec"><option value="auto">auto (precise up to 120 authors, fast above)</option><option value="precise">precise: all works of each author</option><option value="fast">fast: top 5 topics per author</option></select></label>
+    </div>
+    <p class="small muted">Your own OpenAlex key (optional). Each analysis uses a little OpenAlex budget (a typical list costs well under one US cent). Without a key, your one free analysis a day uses the budget of [re]sources. A free key from <a href="https://openalex.org/settings/api">openalex.org</a> is stored only in this browser and sent only to OpenAlex. Don't use this on shared computers.</p>
+    <div class="row"><input type="text" id="oakey" autocomplete="off" spellcheck="false" placeholder="OpenAlex API key"><button class="pill" id="saveKey">Save in this browser</button><button class="pill" id="clearKey">Remove</button></div>
+    <p class="small muted">Your key is sent directly to OpenAlex, never to us.</p>
+  </details>
+  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+  <div id="status" role="status" aria-live="polite"></div>
+</section>
+
+<section id="out" hidden>
+  <div class="caveat"><b>Read before use.</b> Fields describe where authors <em>publish</em> (OpenAlex classification), not their training. Countries and institutions are the affiliations on the cited papers, not nationality. References without an identifier, and works OpenAlex doesn't index, are not counted. The profile is descriptive: there is no "right" mix. <a href="about.html#biases">Known biases</a></div>
+  <details class="use"><summary>Intended use and no warranty</summary>
+    <p><b>No warranty.</b> Results come from automatic matching and classification and can be wrong for individual authors and works. Check them before you publish them.</p>
+    <p><b>Made for:</b> describing the composition of a reference list, for transparency statements, teaching and reflection.</p>
+    <p><b>Not made for:</b> evaluating, ranking or comparing individual researchers, or for decisions on hiring, promotion, funding or peer review. <a href="privacy.html">Privacy and legal notice</a></p>
+  </details>
+  <div class="kpis" id="kpis"></div>
+  <div id="notcounted"></div>
+  <nav class="jump" aria-label="Sections of the results"><a href="#fields">Fields</a><a href="#time">Time</a><a href="#places">Places</a><a href="#network">Who knows who</a><a href="#use">Use it</a></nav>
+
+  <section class="block" id="fields"><h2>Fields</h2>
+    <div class="fig" id="f1"></div>
+    <div class="fig" id="f2"></div>
+    <div class="fig" id="f7"></div>
+    <div class="grid2" style="margin-top:34px">
+      <div><div class="label"><b style="color:var(--ink)">Tab. 1</b> Most frequent subfields (from each author's main topics, in every mode)</div><table class="stack" id="subs"></table></div>
+      <div><div class="label"><b style="color:var(--ink)">Tab. 2</b> Domains: publications and departments</div><table id="doms"></table></div>
+    </div>
+  </section>
+
+  <section class="block" id="time"><h2>Time</h2>
+    <p class="muted" style="max-width:70ch">When were your sources published? The Price index is the share of references published in the five years up to and including the year of your work (age 0 to 4): high values point to a fast-moving research front, low values to a field that builds on older foundations (Price, 1970).</p>
+    <div class="fig" id="f6"></div>
+  </section>
+
+  <section class="block" id="places"><h2>Places</h2>
+    <div class="fig" id="f4"></div>
+    <div class="fig" id="f3"></div>
+  </section>
+
+  <section class="block" id="network"><h2>Who knows who</h2>
+    <p class="muted" style="max-width:70ch">Co-authorship among the authors you cite: two people are linked if they wrote at least one of your references together. Clusters are groups that write together more than with others (Louvain method). References with more than 25 authors are left out of the network, because one large team would form a single block and hide everything else.</p>
+    <p class="muted small" style="max-width:70ch"><b>These are real people.</b> Discuss patterns in the list, not individuals. The network is not made for judging or comparing researchers.</p>
+    <div class="fig" id="f5"></div>
+    <div class="grid2" style="margin-top:18px">
+      <div><div class="label"><b style="color:var(--ink)">Tab. 3</b> Clusters</div><div class="scroll"><table id="clus"></table></div></div>
+      <div><div class="label"><b style="color:var(--ink)">Tab. 4</b> Authors in more than one reference</div><div class="scroll"><table id="recur"></table></div><div class="label" style="margin-top:18px">Pairs who co-wrote more than one reference</div><div class="scroll"><table id="pairs"></table></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="use"><h2>Use it</h2>
+    <div class="pdfbox">
+      <div><span class="label" style="color:var(--ink)">All figures in one file</span><br><span class="muted small">One landscape A4 page with all seven figures in a compact form, the key numbers and a link to <span id="siteLabel">resources.scitizen.eu</span>. Long lists are shortened to their top rows to fit; for full-size figures use the buttons above each one.</span></div>
+      <div class="row"><button class="primary" id="dlPdf">Download PDF (A4)</button><span id="pdfMsg" class="muted small" role="status"></span></div>
+    </div>
+    <div class="fig"><div class="label">Statement for your paper</div>
+      <p class="small muted">Paste it next to your citation diversity statement, in the acknowledgements or a footnote. Edit freely.</p>
+      <div class="stmt" id="stmt" contenteditable="true" spellcheck="false"></div>
+      <div class="row" style="margin-top:12px"><button class="pill" id="cpTxt">Copy text</button><button class="pill" id="dlCsv">All data (CSV)</button><button class="pill" id="regen" hidden>Regenerate from settings</button><span id="cpMsg"></span></div>
+      <p class="small muted" id="stmtNote" hidden>Your edits are kept. Changes to title, year, type or weighting no longer update this text until you regenerate it.</p>
+    </div>
+    <div class="fig"><div class="label">Card for blogs, websites and paper pages, 1200 × 630 px</div>
+      <div class="cardbox" id="card"></div>
+      <div class="row" style="margin-top:12px"><button class="primary" id="dlPng">Download PNG</button><button class="pill" id="dlSvg">SVG</button><button class="pill" id="cpSvg">Copy SVG code</button><button class="pill" id="cpAlt">Copy alt text</button></div>
+      <p class="small muted" id="alt" style="margin-top:10px"></p>
+    </div>
+    <div class="fig">
+      <details><summary>How these numbers were made</summary><div id="method" class="small"></div></details>
+    </div>
+  </section>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="big"><span class="wm">[re]sources<b>.</b></span><a class="by" href="https://scitizen.eu">a project by scitizen</a></div>
+  <div class="cols">
+    <p>Data: <a href="https://openalex.org">OpenAlex</a> (CC0), with <a href="https://www.ncbi.nlm.nih.gov/books/NBK25501/">PubMed E-utilities</a>, <a href="https://www.crossref.org">Crossref</a> and <a href="https://datacite.org">DataCite</a> for matching. Queries run from your browser: only identifiers and titles go to these services; nothing is stored, no cookies, no tracking. NCBI's <a href="https://www.ncbi.nlm.nih.gov/home/about/policies/">disclaimer and copyright notice</a> apply to PubMed data. Complements, and does not replace, citation diversity statements on gender and ethnicity; [re]sources does not infer gender.</p>
+    <p><a href="about.html">Idea &amp; science</a><br><a href="about.html#contribute">Contribute</a><br><a href="about.html#cite">Cite</a><br><a href="privacy.html">Privacy and legal notice</a></p>
+    <p><span id="ver"></span><br>Code MIT, docs CC BY 4.0<br>A project by <a href="https://scitizen.eu">scitizen</a></p>
+  </div>
+</div></footer>
+
+<script src="resources-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

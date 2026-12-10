@@ -1,0 +1,28 @@
+# [re]sources OpenAlex proxy. Deploy: see docs/INFRASTRUCTURE.md.
+# The operator key is NOT set here. Set it as a secret:  npx wrangler secret put OPENALEX_API_KEY
+# For local development put it in proxy/.dev.vars (ignored by git).
+
+name = "resources-openalex-proxy"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# No logs of any kind (privacy rule 1 in src/worker.js).
+logpush = false
+
+# Served under the site's own domain. This needs the scitizen.eu zone on Cloudflare with the
+# "resources" record proxied (orange cloud). Without that, remove `routes`, keep workers_dev = true,
+# and set `proxy` in config.js to the workers.dev URL + "/api/openalex".
+workers_dev = true
+routes = [
+  { pattern = "resources.scitizen.eu/api/openalex/*", zone_name = "scitizen.eu" }
+]
+
+[observability]
+enabled = false
+
+[observability.logs]
+enabled = false
+
+[vars]
+DAILY_CAP_USD = "0.80"
+ALLOWED_ORIGINS = "https://resources.scitizen.eu,http://localhost:8000"

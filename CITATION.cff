@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use [re]sources, please cite it as below."
+title: "[re]sources: Who shaped this?"
+type: software
+authors:
+  - family-names: Hantke
+    given-names: Alina
+  - name: "scitizen"
+    website: "https://scitizen.eu"
+version: 0.4.0
+date-released: 2026-12-09
+license: MIT
+abstract: >-
+  An open-source, browser-based tool that describes the disciplinary,
+  institutional and geographic composition of a reference list and the
+  co-authorship structure among the cited authors, using OpenAlex. It produces
+  branded figures, data exports and a statement to accompany citation
+  diversity statements.
+keywords: [bibliometrics, citation diversity, interdisciplinarity, co-authorship, OpenAlex, open science]
+references:
+  - type: article
+    title: "A comparison of two approaches for measuring interdisciplinary research output: The disciplinary diversity of authors vs the disciplinary diversity of the reference list"
+    authors: [{family-names: Abramo, given-names: Giovanni}, {family-names: "D'Angelo", given-names: Ciriaco Andrea}, {family-names: Zhang, given-names: Lin}]
+    journal: Journal of Informetrics
+    volume: 12
+    issue: 4
+    start: 1182
+    end: 1193
+    year: 2018
+    doi: 10.1016/j.joi.2018.09.001
+  - type: article
+    title: "OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts"
+    authors: [{family-names: Priem, given-names: Jason}, {family-names: Piwowar, given-names: Heather}, {family-names: Orr, given-names: Richard}]
+    year: 2022
+    identifiers: [{type: other, value: "arXiv:2205.01833"}]

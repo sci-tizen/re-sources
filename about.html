@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[re]sources · Idea &amp; science</title>
+<meta name="description" content="Why [re]sources exists, the science behind it (interdisciplinarity measured through authors and reference lists), how it works, its known biases, and how to contribute.">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<style>
+.prose{max-width:72ch;font-size:17px}
+.prose h3{font-size:22px;margin:28px 0 6px;letter-spacing:-.02em}
+.lenses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+@media(max-width:1100px){.lenses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lenses .card h3{font-size:22px;margin:4px 0 8px}
+.lenses .dot{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:-1px}
+@media(max-width:860px){.lenses{grid-template-columns:1fr}}
+ol.steps{padding-left:1.2em;max-width:72ch}ol.steps li{margin:8px 0}
+.bias{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.bias .card b{display:block;margin-bottom:4px}
+@media(max-width:760px){.bias{grid-template-columns:1fr}}
+.refs li{margin:8px 0;font-size:15px;overflow-wrap:anywhere}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <div class="top">
+    <div class="mark"><a href="index.html"><span class="wm">[re]sources<b>.</b></span></a></div>
+    <nav><a href="index.html">Tool</a><a href="about.html" aria-current="page">Idea &amp; science</a><a id="gh" hidden>GitHub</a></nav>
+  </div>
+  <p class="lede"><strong>Who shaped this?</strong> The idea behind the tool, the science it rests on, how it works and where it is biased.</p>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <h1>Every text has sources<b>.</b></h1>
+  <p class="lede">A reference list shows which communities of knowledge shaped an argument, but readers rarely see that structure. [re]sources makes it visible: the fields, institutions, sectors, countries and years behind a reference list, and the people who wrote together.</p>
+  <div class="toc"><a class="tag" href="#why">Why</a><a class="tag" href="#science">The science</a><a class="tag" href="#method">How it works</a><a class="tag" href="#biases">Biases</a><a class="tag" href="#contribute">Contribute</a><a class="tag" href="#cite">Cite</a></div>
+</section>
+
+<section class="block" id="why"><h2>Why this tool</h2>
+  <div class="prose">
+    <p>Citing is a choice. What we read, and therefore what we cite, depends on our field, our language, our networks and the databases we search. Over a whole reference list these choices add up to a profile: some disciplines and places are heard, others aren't.</p>
+    <p>Research on citation practices has made one part of this visible. In neuroscience, reference lists include more papers with men as first and last authors than expected (Dworkin et al., 2020), which led to the practice of adding a <em>citation diversity statement</em> to papers (Zurn, Bassett &amp; Rust, 2020). [re]sources adds two further angles, <strong>disciplines and places</strong>, and generates a statement and figures that can sit next to such a diversity statement.</p>
+    <p>[re]sources is a project by <a href="https://scitizen.eu">scitizen</a>. It started as a way to show who shaped a series of essays at the edge between psychology and AI, where the question "which field is this argument coming from?" matters a lot, and is open for anyone to use.</p>
+  </div>
+</section>
+
+<section class="block" id="science"><h2>The science behind it</h2>
+  <div class="prose">
+    <p>Bibliometrics has two main ways of measuring how interdisciplinary a piece of research is. One looks at the <strong>reference list</strong>: which fields the cited works come from. The other looks at the <strong>authors</strong>: which fields the people who wrote it belong to. Abramo, D'Angelo &amp; Zhang (2018) compared the two on the same publications. In general, the diversity of the reference list grew with the number of fields among the authors, but the two did not always agree, and exceptions were common at the level of single papers. The two lenses measure related but different things.</p>
+    <p>[re]sources is motivated by this distinction, but it does something neither approach does. Abramo and colleagues compared a paper's reference list with the disciplines of that paper's <em>own</em> authors, taken from an official classification of each author. [re]sources applies the author lens to the <em>cited</em> authors instead, and takes their fields from what they publish. This combination is new and <strong>has not been validated</strong> against researchers' actual disciplines. It starts from your reference list and describes each reference by <em>who wrote it</em>: the fields its authors publish in. The cited work's own topic is shown alongside it ("about:" in the per-reference chart).</p>
+  </div>
+  <div class="lenses">
+    <div class="card"><span class="label"><span class="dot" style="background:#0072B2"></span>Lens 1</span><h3>What is cited</h3><p class="small">The fields of the cited works themselves (reference-list approach). Shown as "about:" for each reference.</p></div>
+    <div class="card"><span class="label"><span class="dot" style="background:#E69F00"></span>Lens 2</span><h3>Who wrote it</h3><p class="small">The fields the cited authors publish in (author approach). This is the main profile, plus institutions, sectors and countries.</p></div>
+    <div class="card"><span class="label"><span class="dot" style="background:#D55E00"></span>Lens 3</span><h3>Where they work</h3><p class="small">The department named in each author's affiliation on the paper, e.g. "Department of Psychology". Closer to someone's discipline than their publications, but only available for part of the authors. Zhang et al. (2018) compared disciplinary diversity in departmental affiliations and in reference lists in a similar way.</p></div>
+    <div class="card"><span class="label"><span class="dot" style="background:#009E73"></span>Lens 4</span><h3>Who knows who</h3><p class="small">Co-authorship among the cited authors: which people appear together, and whether they form clusters (Blondel et al., 2008).</p></div>
+  </div>
+  <div class="prose">
+    <h3>Diversity has three sides</h3>
+    <p>Stirling (2007) describes diversity through three properties: <strong>variety</strong> (how many categories), <strong>balance</strong> (how evenly they are spread) and <strong>disparity</strong> (how different the categories are from each other). [re]sources shows variety and balance directly; it does not measure disparity, which Stirling treats as equally necessary. It deliberately computes no single diversity score: there is no reference distribution against which a reference list could be judged "diverse enough", and a single number invites ranking.</p>
+    <h3>Time</h3>
+    <p>How recent the sources are tells you about the research front an argument is built on. Price (1970) proposed the share of references from the last five years as a measure of this; in his analysis, "hard" sciences cited much more recent literature than the humanities. [re]sources shows the full timeline, the median year and this <strong>Price index</strong>. There is no good or bad value: field norms differ strongly.</p>
+    <h3>Uncertainty</h3>
+    <p>A reference list is a small sample. The intervals in the field chart show how much each share depends on which references happen to be included (bootstrap resampling of references; Efron, 1979).</p>
+  </div>
+</section>
+
+<section class="block" id="method"><h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Read.</strong> The input is split into references (lines, blank-line paragraphs, BibTeX entries or RIS records). From each one, the first DOI, arXiv ID, PMCID or PMID is taken. Alternatively you name one published paper: its reference list is then taken from OpenAlex, which holds only the references it could link to an indexed work. Where the publisher reports more references than that, the tool says how many are missing.</li>
+    <li><strong>Match.</strong> PubMed IDs become DOIs via NCBI E-utilities. DOIs are looked up in OpenAlex (Priem et al., 2022). DOIs that OpenAlex doesn't index are matched by title via Crossref or DataCite, accepted only with ≥ 85% word overlap and at most 2 years' difference. Author lists cut at 100 are fetched in full.</li>
+    <li><strong>Profile authors.</strong> <em>Precise</em>: the share of all of an author's works per field. <em>Fast</em>: the share of the author's main topics per field, as listed on the author record (five topics per author in a live test on 9 December 2026; OpenAlex documents no fixed number). Fields follow the OpenAlex classification (26 fields). Precise mode counts works found by author ID, and OpenAlex does not return works on which the author is listed after position 100, so members of very large collaborations are under-profiled. The subfield table uses the main topics in both modes.</li>
+    <li><strong>Departments.</strong> The affiliation text on the cited paper is searched for named units (department, institute, lab; also German, French, Spanish and Italian forms) and mapped to the same fields by keywords. A joint unit such as "Psychology and Neuroscience" counts for each of its fields in equal parts. Coverage and the agreement with the publication fields are reported, together with the agreement expected by chance and Cohen's κ.</li>
+    <li><strong>Weight.</strong> By default each reference counts 1, split equally across its authors, so one 33-author paper doesn't outweigh ten single-author papers. Teams over 500 are profiled from an even sample of 500 authors.</li>
+    <li><strong>Places.</strong> Institutions, sectors and countries come from the affiliations on the cited paper, otherwise the author's last known institution, with the same weights.</li>
+    <li><strong>Time.</strong> Publication years from OpenAlex, seen from the year of your work: timeline, median year, share older than ten years and the Price index (share published in the five years up to and including the year of your work, age 0 to 4; the figure names the years).</li>
+    <li><strong>Network.</strong> Two authors are linked if they co-wrote at least one of the references (teams ≤ 25). Clusters: Louvain modularity optimisation. Layout: force-directed with a fixed seed, so the picture is reproducible.</li>
+  </ol>
+  <p class="prose small muted">The full method, the formulas and a scientific review of the tool are in the repository: <code>docs/HOW-IT-WORKS.md</code> and <code>docs/REVIEW.md</code>.</p>
+</section>
+
+<section class="block" id="biases"><h2>Known biases</h2>
+  <div class="bias">
+    <div class="card"><b>Field ≠ training.</b><span class="small">Fields describe where people publish. A psychologist publishing in machine learning counts as computer science.</span></div>
+    <div class="card"><b>Coverage.</b><span class="small">Books, the humanities, non-English and Global South research are less well covered in bibliographic databases and are under-represented here.</span></div>
+    <div class="card"><b>Identifiers.</b><span class="small">Only references with DOI, arXiv ID or PubMed ID are analysed. Fields that cite books and reports look narrower than they are.</span></div>
+    <div class="card"><b>Automatic classification.</b><span class="small">Topics and author identities in OpenAlex are assigned by algorithms. Common names can be merged; some people are split. Field names describe the output of OpenAlex's classifier (it puts most AI work under Computer Science, for example), not a judgement by this tool.</span></div>
+    <div class="card"><b>Fast mode narrows people.</b><span class="small">Using only an author's main topics understates how many fields they work in (in a test: 2.3 vs 6.5 fields per author). The list-level shares change less: 6.6% of the profile shifts between fields (total variation distance 0.066). Profiles made in different modes should not be compared.</span></div>
+    <div class="card"><b>Time.</b><span class="small">Profiles use the whole career up to today, not the author's work at the time of the cited paper.</span></div>
+    <div class="card"><b>Affiliation ≠ person.</b><span class="small">Countries are where institutions are, not where people are from. Sector labels (university, company) come from the institution record.</span></div>
+    <div class="card"><b>Departments are partial.</b><span class="small">Only some affiliations name a department (40% in a sample of psychology and AI papers), more often in medicine and psychology than in AI. The keyword mapping is hand-made.</span></div>
+    <div class="card"><b>Missing classics.</b><span class="small">Old books and articles without DOI are not counted, so reference lists look younger than they are.</span></div>
+    <div class="card"><b>Network artefacts.</b><span class="small">Co-authorship within one paper always forms a closed group. Clusters say something only when people recur across several references.</span></div>
+  </div>
+</section>
+
+<section class="block" id="contribute"><h2>Contribute</h2>
+  <div class="prose">
+    <p>[re]sources is open source (MIT) and meant to be improved in the open.</p>
+    <ul>
+      <li><strong>Report a wrong profile.</strong> If an author's field or affiliation looks wrong, <span data-issue>tell us</span> and include the DOI. Often the fix belongs in OpenAlex itself, which accepts corrections.</li>
+      <li><strong>Test it in your field.</strong> Run reference lists from your discipline and tell us where it fails, especially for the humanities, law and non-English literature.</li>
+      <li><strong>Improve the code.</strong> <span data-repo>Get the source</span>, run <code>npm test</code>, open a pull request. The algorithm lives in <code>resources-core.js</code> and is covered by unit tests.</li>
+      <li><strong>Ideas on the roadmap:</strong> an opt-in "discipline of training" lens from ORCID, a research mode with labelled diversity indices, translations, Zotero integration.</li>
+    </ul>
+    <p>Please be kind in issues and reviews. Profiles describe real people: discuss data, not individuals. The tool is not made for evaluating or ranking researchers; see the <a href="privacy.html#use">intended use</a>.</p>
+  </div>
+</section>
+
+<section class="block" id="cite"><h2>Cite</h2>
+  <div class="prose">
+    <p>Hantke, A. / scitizen (2026). <em>[re]sources: Who shaped this?</em> (Version 0.4.0) [Software]. See <code>CITATION.cff</code> in the repository. Please also cite OpenAlex (Priem et al., 2022).</p>
+    <h3>References</h3>
+    <ul class="refs">
+      <li>Abramo, G., D'Angelo, C. A., &amp; Zhang, L. (2018). A comparison of two approaches for measuring interdisciplinary research output: The disciplinary diversity of authors vs the disciplinary diversity of the reference list. <em>Journal of Informetrics, 12</em>(4), 1182–1193. <a href="https://doi.org/10.1016/j.joi.2018.09.001">doi:10.1016/j.joi.2018.09.001</a> · <a href="https://arxiv.org/abs/2103.14856">arXiv:2103.14856</a></li>
+      <li>Blondel, V. D., Guillaume, J.-L., Lambiotte, R., &amp; Lefebvre, E. (2008). Fast unfolding of communities in large networks. <em>Journal of Statistical Mechanics</em>, P10008. <a href="https://doi.org/10.1088/1742-5468/2008/10/P10008">doi:10.1088/1742-5468/2008/10/P10008</a></li>
+      <li>Dworkin, J. D., Linn, K. A., Teich, E. G., Zurn, P., Shinohara, R. T., &amp; Bassett, D. S. (2020). The extent and drivers of gender imbalance in neuroscience reference lists. <em>Nature Neuroscience, 23</em>(8), 918–926. <a href="https://doi.org/10.1038/s41593-020-0658-y">doi:10.1038/s41593-020-0658-y</a></li>
+      <li>Efron, B. (1979). Bootstrap methods: Another look at the jackknife. <em>The Annals of Statistics, 7</em>(1), 1–26. <a href="https://doi.org/10.1214/aos/1176344552">doi:10.1214/aos/1176344552</a></li>
+      <li>Okabe, M., &amp; Ito, K. (2008). <em>Color Universal Design: How to make figures and presentations that are friendly to colorblind people.</em> (Chart colours.)</li>
+      <li>Price, D. J. de S. (1970). Citation measures of hard science, soft science, technology, and nonscience. In C. E. Nelson &amp; D. K. Pollock (Eds.), <em>Communication among scientists and engineers</em> (pp. 3–22). Heath Lexington Books.</li>
+      <li>Priem, J., Piwowar, H., &amp; Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. <a href="https://arxiv.org/abs/2205.01833">arXiv:2205.01833</a></li>
+      <li>Stirling, A. (2007). A general framework for analysing diversity in science, technology and society. <em>Journal of the Royal Society Interface, 4</em>(15), 707–719. <a href="https://doi.org/10.1098/rsif.2007.0213">doi:10.1098/rsif.2007.0213</a></li>
+      <li>Zhang, L., Sun, B., Chinchilla-Rodríguez, Z., Chen, L., &amp; Huang, Y. (2018). Interdisciplinarity and collaboration: On the relationship between disciplinary diversity in departmental affiliations and reference lists. <em>Scientometrics, 117</em>(1), 271–291. <a href="https://doi.org/10.1007/s11192-018-2853-0">doi:10.1007/s11192-018-2853-0</a></li>
+      <li>Zurn, P., Bassett, D. S., &amp; Rust, N. C. (2020). The citation diversity statement: A practice of transparency, a way of life. <em>Trends in Cognitive Sciences, 24</em>(9), 669–672. <a href="https://doi.org/10.1016/j.tics.2020.06.009">doi:10.1016/j.tics.2020.06.009</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="big"><span class="wm">[re]sources<b>.</b></span><a class="by" href="https://scitizen.eu">a project by scitizen</a></div>
+  <div class="cols">
+    <p>Who shaped this? An open-source tool that shows the fields, places and people behind a reference list. Data: OpenAlex (CC0). No cookies, no tracking.</p>
+    <p><a href="index.html">Tool</a><br><a href="#contribute">Contribute</a><br><a href="#cite">Cite</a><br><a href="privacy.html">Privacy and legal notice</a></p>
+    <p>Code MIT, docs CC BY 4.0<br>A project by <a href="https://scitizen.eu">scitizen</a></p>
+  </div>
+</div></footer>
+<script>{ const REPO_URL = (window.RESOURCES_CONFIG || {}).repo || ""; if (REPO_URL) { const g = document.querySelector("#gh"); g.href = REPO_URL; g.hidden = false;
+  const link = (el, href, text) => { const x = document.createElement("a"); x.href = href; x.textContent = text; el.replaceWith(x); };
+  const i = document.querySelector("[data-issue]"), r = document.querySelector("[data-repo]"), base = REPO_URL.replace(/\/$/, "");
+  if (i) link(i, base + "/issues", "open an issue"); if (r) link(r, base, "Fork the repository"); } }</script>
+</body>
+</html>

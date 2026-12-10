@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks a commit that contains something that looks like a key. Enable once: git config core.hooksPath scripts/hooks
+exec node --test tests/secrets.test.js

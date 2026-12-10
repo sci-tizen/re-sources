@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[re]sources · Privacy and legal notice</title>
+<meta name="description" content="Who operates [re]sources, which data the site and the tool process, and what the tool may be used for.">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<style>
+.prose{max-width:72ch;font-size:17px}
+.prose h3{font-size:20px;margin:26px 0 6px}
+.prose ul{padding-left:20px}
+.prose li{margin:4px 0}
+.todo{border-left:5px solid var(--error);background:var(--soft);padding:12px 16px;font-size:15px}
+address{font-style:normal;white-space:pre-line}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <div class="top">
+    <div class="mark"><a href="index.html"><span class="wm">[re]sources<b>.</b></span></a></div>
+    <nav><a href="index.html">Tool</a><a href="about.html">Idea &amp; science</a><a id="gh" hidden>GitHub</a></nav>
+  </div>
+  <p class="lede"><strong>Privacy and legal notice.</strong> Who runs this site, which data it processes, and what the tool is and is not made for.</p>
+</div></header>
+
+<main class="wrap">
+<section class="block" id="operator"><h2>Who operates this site</h2>
+  <div class="prose">
+    <p id="opMissing" class="todo" hidden><b>Operator details are not set yet.</b> Fill in <code>operator</code> and <code>contact</code> in <code>config.js</code> before publishing this site.</p>
+    <address id="opAddress"></address>
+    <p id="opContact"></p>
+    <p>[re]sources is a project by <a href="https://scitizen.eu">scitizen</a>. This section also serves as the imprint of the site.</p>
+  </div>
+</section>
+
+<section class="block" id="privacy"><h2>Privacy</h2>
+  <div class="prose">
+    <!-- DRAFT (0.4.0): the parts about the proxy, the free-analysis counter and Cloudflare are a draft for review by the operator. -->
+    <p>[re]sources has no accounts, no cookies and no analytics. The analysis runs in your browser. The only server part is a small proxy for the free daily analysis, described below; it stores nothing. The following data are processed.</p>
+
+    <h3>When you open the site</h3>
+    <p>The site is static and is delivered by a hosting provider<span id="hostName"></span>. Like every web host, it receives your IP address in order to deliver the pages and may log it for security purposes. <span id="hostMore"></span>The operator of [re]sources has no access to these logs and stores nothing about your visit.</p>
+
+    <h3>When you run an analysis</h3>
+    <p>Your browser sends requests to four bibliographic services: directly, or for OpenAlex without your own key through our proxy (see below). The services your browser reaches directly receive your IP address. All of them receive the data listed here, and nothing else from the text you entered:</p>
+    <ul>
+      <li><a href="https://openalex.org">OpenAlex</a>: DOIs, OpenAlex IDs and, for works it cannot find by DOI, titles; the IDs of the cited authors. Without your own key, these requests go through our proxy (see below); with your own key, your browser sends them to OpenAlex directly, together with the key.</li>
+      <li><a href="https://www.ncbi.nlm.nih.gov/">NCBI (PubMed E-utilities)</a>: PubMed and PMC IDs, to turn them into DOIs.</li>
+      <li><a href="https://www.crossref.org">Crossref</a> and <a href="https://datacite.org">DataCite</a>: DOIs, to look up a title or the number of references.</li>
+    </ul>
+    <p>NCBI and Crossref ask tools to identify themselves, so requests to them carry the tool's name and the operator's contact address, not yours. References without an identifier are not sent anywhere. Results, figures and exports stay in your browser until you download or copy them.</p>
+
+    <h3>The free analysis and our proxy</h3>
+    <p>If you have not saved your own OpenAlex key, your free analysis is paid from the operator's OpenAlex key. Your browser then sends the OpenAlex requests to a proxy run by the operator at <code>resources.scitizen.eu/api/openalex</code>, a Cloudflare Worker. The proxy adds the operator's key and forwards the bibliographic query (the identifiers and titles listed above) to OpenAlex, and passes the answer back. It stores nothing: no requests, no IP addresses, no identifiers, and it keeps no logs. OpenAlex sees the proxy's requests, not your IP address.</p>
+    <p>We do not log IP addresses. The hosting providers process them as part of serving the site: GitHub (GitHub Pages) for the pages and Cloudflare for the proxy and, if the domain runs through Cloudflare, for the pages too. Both may keep them briefly for security under their own privacy policies (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>). Both are US companies, so this involves a transfer of your IP address to the United States.</p>
+
+    <h3>The counter of free analyses</h3>
+    <p>To allow one free analysis a day, your browser keeps a small counter in its own local storage: today's date (UTC) and the number of free analyses run, for example <code>{"date":"2026-12-10","count":1}</code>. It is written only after an analysis succeeds, is never sent anywhere, and contains nothing that identifies you. You can delete it at any time by clearing this site's data in your browser. We use no cookies and no other identifiers.</p>
+
+    <h3>Your OpenAlex key</h3>
+    <p>The key is optional. It is stored only in this browser's local storage, only after you click "Save in this browser", and is deleted when you click "Remove" under Settings. Your browser sends it directly to OpenAlex, in a request header; it never reaches the proxy or the operator. Each analysis uses a small part of an OpenAlex budget: your key's if you saved one, otherwise the operator's. A typical list of 30 references costs well under one US cent; the exact amount is shown under "How these numbers were made".</p>
+
+    <h3>Data about the researchers you cite</h3>
+    <p>The tool shows public bibliographic data from OpenAlex about the authors of the works you cite: names, ORCID iDs, affiliations and the fields they publish in. It shows them in the co-author network and tables and includes them in the CSV exports. The purpose is to describe the composition of a reference list. This site does not store these data; they are fetched anew for each analysis.</p>
+    <p>If you are a researcher and a profile is wrong, the source record is usually the place to correct it: OpenAlex accepts <a href="https://help.openalex.org/hc/en-us/requests/new">correction requests</a>. You can also contact the operator named above<span id="issueHint"></span>.</p>
+
+    <h3>Who is responsible for what</h3>
+    <p>The operator is responsible for this website. If you run an analysis and publish its results, you are responsible for that publication, including how you use the names in it.</p>
+  </div>
+</section>
+
+<section class="block" id="use"><h2>Intended use and no warranty</h2>
+  <div class="prose">
+    <p><strong>No warranty.</strong> Results come from automatic matching and classification and can be wrong for individual authors and works. The site and its results are provided as they are, without any guarantee of correctness or fitness for a purpose.</p>
+    <p><strong>Made for:</strong> describing the composition of a reference list, for transparency statements, teaching and reflection.</p>
+    <p><strong>Not made for:</strong> evaluating, ranking or comparing individual researchers, or for decisions on hiring, promotion, funding or peer review.</p>
+    <p><strong>Names.</strong> Profiles describe real people. Discuss patterns in a reference list, not individuals.</p>
+  </div>
+</section>
+
+<section class="block" id="licences"><h2>Licences and data sources</h2>
+  <div class="prose">
+    <ul>
+      <li><strong>What you generate.</strong> We claim no rights in the figures, tables and statements you generate. Please cite [re]sources and OpenAlex when you use them.</li>
+      <li><strong>Code:</strong> MIT. <strong>Documentation:</strong> CC BY 4.0. <strong>Fonts:</strong> SIL Open Font License.</li>
+      <li><strong>OpenAlex</strong> data are released under CC0; citing OpenAlex (Priem et al., 2022) is requested.</li>
+      <li><strong>NCBI:</strong> PubMed identifiers are resolved through NCBI E-utilities. See NCBI's <a href="https://www.ncbi.nlm.nih.gov/home/about/policies/">policies, disclaimer and copyright notice</a>. NCBI does not endorse this tool.</li>
+      <li><strong>Crossref</strong> and <strong>DataCite</strong> provide bibliographic metadata through their public APIs.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="big"><span class="wm">[re]sources<b>.</b></span><a class="by" href="https://scitizen.eu">a project by scitizen</a></div>
+  <div class="cols">
+    <p>Who shaped this? An open-source tool that shows the fields, places and people behind a reference list. Data: OpenAlex (CC0). No cookies, no tracking.</p>
+    <p><a href="index.html">Tool</a><br><a href="about.html">Idea &amp; science</a><br><a href="privacy.html" aria-current="page">Privacy and legal notice</a></p>
+    <p>Code MIT, docs CC BY 4.0<br>A project by <a href="https://scitizen.eu">scitizen</a></p>
+  </div>
+</div></footer>
+<script>
+{
+  const C = window.RESOURCES_CONFIG || {}, op = C.operator || {}, $ = s => document.querySelector(s);
+  const lines = [op.name, op.address].filter(Boolean);
+  $("#opAddress").textContent = lines.join("\n");
+  if (C.contact) { const p = $("#opContact"), a = document.createElement("a"); a.href = "mailto:" + C.contact; a.textContent = C.contact; p.append("Contact: ", a); }
+  $("#opMissing").hidden = Boolean(op.name && op.address && C.contact);
+  const h = C.hosting || {};
+  if (h.name) $("#hostName").textContent = " (" + h.name + ")";
+  if (h.privacy) { const a = document.createElement("a"); a.href = h.privacy; a.textContent = "privacy statement"; $("#hostMore").append("See the host's ", a, (h.note ? "; " + h.note : "") + ". "); }
+  if (C.repo) { const g = $("#gh"); g.href = C.repo; g.hidden = false; const a = document.createElement("a"); a.href = C.repo.replace(/\/$/, "") + "/issues"; a.textContent = "open an issue"; $("#issueHint").append(" or ", a); }
+}
+</script>
+</body>
+</html>

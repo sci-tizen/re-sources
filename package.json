@@ -1,0 +1,9 @@
+{
+  "name": "re-sources",
+  "version": "0.4.0",
+  "description": "[re]sources: Who shaped this? Fields, institutions, countries and co-authorship behind a reference list, from OpenAlex.",
+  "license": "MIT",
+  "main": "resources-core.js",
+  "scripts": { "test": "node --test tests/*.test.js", "serve": "python3 -m http.server 8000" },
+  "engines": { "node": ">=18" }
+}
