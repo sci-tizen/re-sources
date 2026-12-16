@@ -97,7 +97,6 @@ A unit that names several disciplines keeps all of them: *"Department of Psychol
 
 Reported: the department profile, its **coverage** (share of the weight where a department was found), and the **agreement** between an author's department and their main publication field. Agreement is counted over authorships that have both, unweighted; an authorship agrees if the main publication field is one of its department fields. Because some agreement arises by chance when a few fields dominate, the tool also reports the **share expected by chance** (from the two marginal distributions) and **Cohen's κ** = (observed − expected) / (1 − expected).
 
-Prior work: Zhang, Sun, Chinchilla-Rodríguez, Chen & Huang (2018, *Scientometrics* 117(1), 271–291) compared disciplinary diversity in departmental affiliations with diversity in reference lists using a similar keyword approach.
 
 **Biases and failure modes**
 
@@ -148,14 +147,14 @@ The same weights are used for institutions, sectors and countries. An author wit
 
 ## Step 7b · Timeline (how old are the sources?)
 
-**What happens.** Each matched reference's publication year (from OpenAlex) is compared with the **year of your work** (input field; default: this year). Reported: oldest and newest year, median year and median age, the share older than ten years, and the **Price index**: the share of references published in the five years up to and including the year of your work (age 0–4; for a 2026 work: 2022–2026), after Price (1970), who used it to describe how strongly a field builds on recent work.
+**What happens.** Each matched reference's publication year (from OpenAlex) is compared with the **year of your work** (input field; default: this year). Reported: oldest and newest year, median year and median age, the share older than ten years, and the **Price index**: the share of references published in the five years up to and including the year of your work (age 0–4; for a 2026 work: 2022–2026), after Price (1970).
 
 **Biases and failure modes**
 
 - **Publication year in OpenAlex** is sometimes the year of the online version, sometimes of the print issue; preprints carry the preprint year. Differences of one year are common.
 - **Old works without DOIs** (classic books, early articles) are missing, so lists look *younger* than they are. Read the timeline together with the "not included" list.
-- **Conventions differ.** [re]sources uses age 0–4 and prints the years of the window in the figure. Versions before this change used age 0–5 (six calendar years), which gives higher values; the six-year value is still returned by the code as `priceIndex6`. Price's chapter was not available to check the exact window; secondary sources describe it as "no older than five years".
-- **Field norms differ strongly.** A low Price index is normal in the humanities and mathematics and says nothing about quality.
+- **Conventions differ.** [re]sources uses age 0–4 and prints the years of the window in the figure. Versions before this change used age 0–5 (six calendar years), which gives higher values; the six-year value is still returned by the code as `priceIndex6`. Price's chapter has not yet been checked for the exact window.
+- **No good or bad value.** A low Price index says nothing about quality.
 
 ## Step 8 · Outputs
 

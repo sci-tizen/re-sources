@@ -4,7 +4,7 @@
 
 ## Summary of the submission
 
-[re]sources is a browser-only, open-source tool that describes the disciplinary, institutional and geographic composition of a reference list, and the co-authorship structure among the cited authors. It uses OpenAlex (plus PubMed, Crossref and DataCite for identifier matching), produces branded figures, a CSV and a ready-to-paste statement, and positions itself as a complement to citation diversity statements. Its conceptual basis is the distinction between reference-list and author-based measures of interdisciplinarity (Abramo, D'Angelo & Zhang, 2018).
+[re]sources is a browser-only, open-source tool that describes the disciplinary, institutional and geographic composition of a reference list, and the co-authorship structure among the cited authors. It uses OpenAlex (plus PubMed, Crossref and DataCite for identifier matching), produces branded figures, a CSV and a ready-to-paste statement.
 
 ## Overall assessment
 
@@ -34,7 +34,7 @@ Not yet checked: behaviour on very long lists (> 300 references) against the liv
 
 ## Note on the timeline (added after review)
 
-The Price index depends on the definition of the window (age 0–5 here; other studies use 0–4 or 0–2) and on coverage: classic works without DOIs are missing, which biases lists towards looking recent. Both are documented; the figure shows the full distribution, not only the index.
+The Price index depends on the definition of the window (age 0–4 now; earlier versions used 0–5) and on coverage: classic works without DOIs are missing, which biases lists towards looking recent. Both are documented; the figure shows the full distribution, not only the index.
 
 ## Major issues
 
