@@ -13,9 +13,11 @@ logpush = false
 # "resources" record proxied (orange cloud). Without that, remove `routes`, keep workers_dev = true,
 # and set `proxy` in config.js to the workers.dev URL + "/api/openalex".
 workers_dev = true
-routes = [
-  { pattern = "resources.scitizen.eu/api/openalex/*", zone_name = "scitizen.eu" }
-]
+# scitizen.eu's DNS is at Squarespace, not Cloudflare, so the route below cannot be used (yet).
+# The Worker is reached at https://resources-openalex-proxy.<your-subdomain>.workers.dev/api/openalex
+# routes = [
+#   { pattern = "resources.scitizen.eu/api/openalex/*", zone_name = "scitizen.eu" }
+# ]
 
 [observability]
 enabled = false

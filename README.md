@@ -88,12 +88,16 @@ Before you publish a copy, fill in `config.js`:
 
 **Intended use:** describing the composition of a reference list, for transparency statements, teaching and reflection. **Not** for evaluating, ranking or comparing individual researchers, or for hiring, promotion, funding or peer-review decisions. Discuss patterns, not individuals.
 
+## Contribute
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Security problems: [`SECURITY.md`](SECURITY.md).
+
 ## Cite
 
 See [`CITATION.cff`](CITATION.cff). Please also cite OpenAlex: Priem, J., Piwowar, H., & Orr, R. (2022). arXiv:2205.01833.
 
 ## Licence
 
-Code: MIT ([`LICENSE`](LICENSE)). Documentation: CC BY 4.0. We claim no rights in the figures and statements you generate with the tool; please cite [re]sources and OpenAlex. Fonts: SIL Open Font License ([`fonts/`](fonts/)).
+Code: MIT ([`LICENSE`](LICENSE)). Documentation: CC BY 4.0 ([`docs/LICENSE.md`](docs/LICENSE.md)). We claim no rights in the figures and statements you generate with the tool; please cite [re]sources and OpenAlex. Fonts: SIL Open Font License ([`fonts/`](fonts/)).
 
 A project by [scitizen](https://scitizen.eu). The tool is hosted at <https://resources.scitizen.eu>.
