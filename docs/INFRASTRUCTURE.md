@@ -48,7 +48,7 @@ npx wrangler secret put OPENALEX_API_KEY      # paste the operator key when aske
 npx wrangler deploy
 ```
 
-**Route.** `wrangler.toml` serves the Worker at `resources.scitizen.eu/api/openalex/*`. That works only if the `scitizen.eu` zone is on Cloudflare and the DNS record for `resources` is **proxied** (orange cloud), with GitHub Pages behind it (Cloudflare SSL mode "Full"). If the domain is not on Cloudflare: delete `routes` in `wrangler.toml`, deploy, and set `proxy` in `config.js` to `https://resources-openalex-proxy.<your-subdomain>.workers.dev/api/openalex`.
+**Route.** scitizen.eu's DNS is at Squarespace, so the route `resources.scitizen.eu/api/openalex/*` is commented out in `wrangler.toml` and the Worker runs at its workers.dev address. After `npx wrangler deploy`, set `proxy` in `config.js` to `https://resources-openalex-proxy.<your-subdomain>.workers.dev/api/openalex`. (If the domain ever moves to Cloudflare DNS with the `resources` record proxied, the route can be switched back on.)
 
 **Local development.** Copy `proxy/.dev.vars.example` to `proxy/.dev.vars` (git-ignored) and put a key in it; `npm run dev` serves the Worker at `http://localhost:8787/api/openalex`. Set `proxy` in `config.js` to that address while testing and serve the site at `http://localhost:8000` (allowed by CORS).
 
